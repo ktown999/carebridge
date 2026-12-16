@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>케어브릿지 CareBridge — 고객 재방문·만기·정기케어 리텐션 관리</title>
+<meta name="description" content="미용실 펌·염색 주기, 필라테스 수강권 만기, 휴대폰 약정일, 펫샵·정비소 정기케어까지. 소상공인·1인 매장·프리랜서가 놓쳐서 잃는 재방문 매출을 D-7·D-Day 보드와 업종별 안내 멘트 원클릭 복사로 지켜주는 무료 도구, 케어브릿지.">
+<meta name="keywords" content="재방문 관리, 고객 관리, 리텐션, 단골 관리, D-Day 알림, 미용실 고객관리, 필라테스 수강권 만기, 약정 만기 관리, 안내 문자, 카톡 멘트, 케어브릿지, 코어브릿지">
+<meta name="author" content="COREBRIDGE">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://ktown999.github.io/carebridge/">
+<meta name="theme-color" content="#1c2c29">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="COREBRIDGE 케어브릿지">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="케어브릿지 CareBridge — 놓친 재방문이 매출입니다">
+<meta property="og:description" content="고객 재방문·만기·정기케어를 D-7 보드로 챙기고, 업종별 안내 멘트를 원클릭으로 복사하세요. 설치 없이 브라우저에서 바로, 무료 15명.">
+<meta property="og:url" content="https://ktown999.github.io/carebridge/">
+<meta property="og:image" content="https://ktown999.github.io/carebridge/assets/corebridge_card.png">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="510">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="케어브릿지 CareBridge — 고객 재방문·만기·정기케어 리텐션 관리">
+<meta name="twitter:description" content="D-7·D-Day 도래 보드 + 업종별 안내 멘트 원클릭 복사 + CSV/JSON 백업. 설치 없이 무료로.">
+<meta name="twitter:image" content="https://ktown999.github.io/carebridge/assets/corebridge_card.png">
+<link rel="icon" type="image/png" href="assets/corebridge_logo.png">
+<link rel="apple-touch-icon" href="assets/corebridge_logo.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "케어브릿지 CareBridge",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web",
+  "url": "https://ktown999.github.io/carebridge/",
+  "description": "소상공인·1인 매장·프리랜서를 위한 고객 재방문·만기·정기케어 리텐션 관리 및 안내 멘트 허브",
+  "publisher": { "@type": "Organization", "name": "코어브릿지 COREBRIDGE", "email": "bridgeco31@gmail.com" },
+  "offers": [
+    { "@type": "Offer", "name": "Starter", "price": "0", "priceCurrency": "KRW" },
+    { "@type": "Offer", "name": "Pro", "price": "19000", "priceCurrency": "KRW" },
+    { "@type": "Offer", "name": "Team", "price": "49000", "priceCurrency": "KRW" }
+  ]
+}
+</script>
+<style>
+  :root{
+    --ink:#1c2c29; --ink-2:#24352f; --ink-3:#33473f;
+    --sage:#9caca1; --sage-2:#c3cec6; --sage-deep:#5f7769;
+    --paper:#f5f7f4; --card:#ffffff; --line:#e2e7e1; --line-2:#eef1ec;
+    --text:#1f2a26; --muted:#68776f;
+    --ok:#3f7a5c; --warn:#a9752a; --danger:#b3523c;
+    --radius:16px; --shadow:0 1px 2px rgba(28,44,41,.05), 0 8px 24px rgba(28,44,41,.06);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--paper); color:var(--text); font-size:16px; line-height:1.6;
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Malgun Gothic","Noto Sans KR","Segoe UI",Roboto,sans-serif;
+    -webkit-text-size-adjust:100%;
+  }
+  h1,h2,h3,h4{margin:0; line-height:1.28; letter-spacing:-.02em; color:var(--ink)}
+  p{margin:0}
+  a{color:var(--ink); text-decoration:none}
+  button{font-family:inherit}
+  .wrap{width:100%; max-width:1120px; margin:0 auto; padding:0 20px}
+  .sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+  /* ---------- header ---------- */
+  .site-head{position:sticky; top:0; z-index:40; background:rgba(28,44,41,.96); backdrop-filter:blur(8px); border-bottom:1px solid rgba(255,255,255,.08)}
+  .head-in{display:flex; align-items:center; gap:18px; height:64px}
+  .brand{display:flex; align-items:center; gap:10px; min-width:0}
+  .brand img{height:34px; width:auto; border-radius:7px; display:block}
+  .brand-txt{display:flex; flex-direction:column; line-height:1.15; min-width:0}
+  .brand-txt b{color:#fff; font-size:16px; letter-spacing:.14em; font-weight:600}
+  .brand-txt span{color:var(--sage); font-size:11.5px; letter-spacing:.06em}
+  .nav-links{display:flex; gap:4px; margin-left:auto; align-items:center}
+  .nav-links a{color:var(--sage-2); font-size:14.5px; padding:8px 12px; border-radius:9px}
+  .nav-links a:hover{background:rgba(255,255,255,.08); color:#fff}
+  .btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; border:1px solid transparent; border-radius:11px; padding:11px 18px; font-size:15px; font-weight:600; cursor:pointer; transition:.15s ease; letter-spacing:-.01em}
+  .btn-primary{background:var(--sage); color:#15211d}
+  .btn-primary:hover{background:#adbab0}
+  .btn-ghost{background:transparent; color:var(--sage-2); border-color:rgba(255,255,255,.22)}
+  .btn-ghost:hover{border-color:var(--sage); color:#fff}
+  .btn-dark{background:var(--ink); color:#fff}
+  .btn-dark:hover{background:#26403a}
+  .btn-outline{background:#fff; color:var(--ink); border-color:var(--line)}
+  .btn-outline:hover{border-color:var(--sage); background:#fbfcfa}
+  .btn-sage{background:#eaf0eb; color:#2d4239; border-color:#dde6de}
+  .btn-sage:hover{background:#e0e9e1}
+  .btn-sm{padding:7px 12px; font-size:13.5px; border-radius:9px}
+  .btn-block{width:100%}
+  .head-cta{padding:9px 16px; font-size:14px}
+  @media (max-width:820px){ .nav-links a{display:none} .nav-links a.keep{display:inline-flex} }
+
+  /* ---------- hero ---------- */
+  .hero{background:linear-gradient(165deg,#1c2c29 0%,#22332e 55%,#283b34 100%); color:#e8ede9; position:relative; overflow:hidden}
+  .hero::after{content:""; position:absolute; width:620px; height:620px; right:-220px; top:-260px; border-radius:50%;
+    background:radial-gradient(circle at 50% 50%, rgba(156,172,161,.22), rgba(156,172,161,0) 65%)}
+  .hero-in{position:relative; z-index:1; display:grid; grid-template-columns:1.08fr .92fr; gap:48px; padding:68px 0 76px; align-items:center}
+  .eyebrow{display:inline-flex; align-items:center; gap:8px; font-size:12.5px; letter-spacing:.1em; color:var(--sage); background:rgba(156,172,161,.12); border:1px solid rgba(156,172,161,.22); padding:6px 12px; border-radius:999px; margin-bottom:20px}
+  .hero h1{color:#fff; font-size:44px; line-height:1.22; letter-spacing:-.035em; font-weight:700}
+  .hero h1 em{font-style:normal; color:var(--sage); }
+  .hero .lead{margin-top:18px; font-size:16.5px; color:#c6d1c9; max-width:540px}
+  .hero-cta{display:flex; gap:12px; flex-wrap:wrap; margin-top:28px}
+  .hero-note{margin-top:16px; font-size:13px; color:#93a49a}
+  .hero-stats{display:flex; gap:26px; margin-top:34px; flex-wrap:wrap}
+  .hero-stats div{font-size:13px; color:#93a49a}
+  .hero-stats b{display:block; font-size:21px; color:#fff; letter-spacing:-.02em}
+  @media (max-width:920px){ .hero-in{grid-template-columns:1fr; gap:34px; padding:46px 0 54px} .hero h1{font-size:33px} }
+
+  /* preview card */
+  .preview{background:rgba(255,255,255,.055); border:1px solid rgba(255,255,255,.12); border-radius:20px; padding:18px; box-shadow:0 24px 60px rgba(0,0,0,.28)}
+  .preview-top{display:flex; align-items:center; justify-content:space-between; padding:0 4px 12px; border-bottom:1px solid rgba(255,255,255,.1); margin-bottom:6px}
+  .preview-top span{font-size:12.5px; color:var(--sage); letter-spacing:.06em}
+  .preview-top b{font-size:13px; color:#fff; font-weight:600}
+  .prow{display:flex; align-items:center; gap:12px; padding:11px 4px; border-bottom:1px solid rgba(255,255,255,.06)}
+  .prow:last-child{border-bottom:0}
+  .prow .who{flex:1; min-width:0; font-size:14px; color:#eef2ee}
+  .prow .who small{display:block; color:#8fa298; font-size:11.5px}
+  .pill{font-size:11.5px; font-weight:700; padding:4px 9px; border-radius:999px; white-space:nowrap}
+  .pill.d0{background:#e8f0e9; color:#2c5741}
+  .pill.d7{background:#f3eddd; color:#8a6320}
+  .pill.late{background:#f6e6e1; color:#a1442c}
+  .pill.far{background:rgba(255,255,255,.1); color:#c8d3ca}
+
+  /* ---------- sections ---------- */
+  section.block{padding:74px 0}
+  .sec-head{max-width:720px; margin-bottom:36px}
+  .sec-head .kicker{font-size:12.5px; letter-spacing:.12em; color:var(--sage-deep); font-weight:700; margin-bottom:10px}
+  .sec-head h2{font-size:31px; letter-spacing:-.03em}
+  .sec-head p{margin-top:12px; color:var(--muted); font-size:15.5px}
+  @media (max-width:640px){ section.block{padding:52px 0} .sec-head h2{font-size:25px} }
+
+  .cards{display:grid; grid-template-columns:repeat(3,1fr); gap:18px}
+  @media (max-width:900px){ .cards{grid-template-columns:1fr 1fr} }
+  @media (max-width:620px){ .cards{grid-template-columns:1fr} }
+  .card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:24px; box-shadow:var(--shadow)}
+  .card h3{font-size:17px; margin-bottom:8px}
+  .card p{color:var(--muted); font-size:14.5px}
+  .ico{width:38px; height:38px; border-radius:11px; background:#eef2ed; display:flex; align-items:center; justify-content:center; margin-bottom:14px; color:#33544a}
+
+  /* ---------- app ---------- */
+  #app{padding-top:20px}
+  .app-shell{background:var(--card); border:1px solid var(--line); border-radius:22px; box-shadow:0 2px 4px rgba(28,44,41,.04), 0 18px 48px rgba(28,44,41,.07); overflow:hidden}
+  .app-bar{display:flex; align-items:center; gap:14px; padding:16px 22px; border-bottom:1px solid var(--line-2); background:#fbfcfa; flex-wrap:wrap}
+  .app-bar h2{font-size:17px; letter-spacing:-.02em}
+  .app-bar .stat{font-size:13px; color:var(--muted)}
+  .app-bar .stat b{color:var(--ink); font-weight:700}
+  .shop-field{display:flex; align-items:center; gap:8px; margin-left:auto}
+  .shop-field input{border:1px solid var(--line); border-radius:9px; padding:8px 11px; font-size:13.5px; width:190px; font-family:inherit; color:var(--text)}
+  .shop-field input:focus{outline:2px solid #cfdcd3; outline-offset:1px; border-color:var(--sage)}
+  @media (max-width:640px){ .shop-field{margin-left:0; width:100%} .shop-field input{flex:1; width:auto} }
+
+  .app-body{display:grid; grid-template-columns:340px 1fr; gap:0}
+  @media (max-width:900px){ .app-body{grid-template-columns:1fr} }
+  .form-pane{padding:22px; border-right:1px solid var(--line-2); background:#fcfdfb}
+  @media (max-width:900px){ .form-pane{border-right:0; border-bottom:1px solid var(--line-2)} }
+  .form-pane h3{font-size:14px; letter-spacing:.02em; margin-bottom:14px; color:var(--ink-3)}
+  .field{margin-bottom:12px}
+  .field label{display:block; font-size:12.5px; color:var(--muted); margin-bottom:5px; font-weight:600}
+  .field input,.field select,.field textarea{
+    width:100%; border:1px solid var(--line); border-radius:10px; padding:10px 12px; font-size:14.5px;
+    font-family:inherit; color:var(--text); background:#fff; transition:.15s;
+  }
+  .field input:focus,.field select:focus,.field textarea:focus{outline:2px solid #d3dfd6; outline-offset:1px; border-color:var(--sage)}
+  .field textarea{resize:vertical; min-height:52px}
+  .field-row{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+  .hint{font-size:11.5px; color:#93a096; margin-top:5px}
+  .form-actions{display:flex; gap:8px; margin-top:16px}
+  .form-actions .btn{flex:1}
+  .quick{margin-top:16px; border-top:1px dashed var(--line); padding-top:14px; display:flex; flex-direction:column; gap:7px}
+  .quick button{background:none; border:0; text-align:left; color:var(--sage-deep); font-size:13px; padding:3px 0; cursor:pointer; font-weight:600}
+  .quick button:hover{text-decoration:underline}
+
+  .list-pane{padding:20px 22px 24px; min-width:0}
+  .list-head{display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:14px}
+  .chips{display:flex; gap:6px; flex-wrap:wrap}
+  .chip{border:1px solid var(--line); background:#fff; border-radius:999px; padding:7px 13px; font-size:13px; color:var(--muted); cursor:pointer; font-weight:600; display:inline-flex; align-items:center; gap:6px}
+  .chip b{font-size:12px; color:#7b8a81; font-weight:700}
+  .chip[aria-pressed="true"]{background:var(--ink); border-color:var(--ink); color:#fff}
+  .chip[aria-pressed="true"] b{color:var(--sage-2)}
+  .search{margin-left:auto; position:relative}
+  .search input{border:1px solid var(--line); border-radius:999px; padding:8px 13px; font-size:13.5px; width:190px; font-family:inherit}
+  .search input:focus{outline:2px solid #d3dfd6; outline-offset:1px; border-color:var(--sage)}
+  @media (max-width:560px){ .search{margin-left:0; width:100%} .search input{width:100%} }
+
+  .meter{height:7px; background:#eceff0; border-radius:999px; overflow:hidden; margin:2px 0 14px}
+  .meter i{display:block; height:100%; background:linear-gradient(90deg,var(--sage),#6f8d7d); border-radius:999px; transition:width .3s}
+
+  .rows{display:flex; flex-direction:column; gap:9px}
+  .row{display:grid; grid-template-columns:auto 1fr auto; gap:14px; align-items:center; border:1px solid var(--line); border-radius:14px; padding:13px 15px; background:#fff; transition:.15s}
+  .row:hover{border-color:#cfdad2; box-shadow:0 4px 14px rgba(28,44,41,.05)}
+  .row.today{border-left:4px solid #4c7d61; background:#fbfdf9}
+  .row.late{border-left:4px solid #c07a63; background:#fefbfa}
+  .badge-day{width:56px; text-align:center; flex:none}
+  .badge-day b{display:block; font-size:16px; letter-spacing:-.02em; color:var(--ink)}
+  .badge-day span{font-size:10.5px; color:#8c9a91; letter-spacing:.04em}
+  .badge-day.today b{color:#2c6b4d}
+  .badge-day.late b{color:#a94a31}
+  .who{min-width:0}
+  .who .nm{font-weight:700; font-size:15px; color:var(--ink); display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+  .tag{font-size:11px; font-weight:600; color:#4b6357; background:#eef3ee; border-radius:6px; padding:2px 7px}
+  .who .meta{font-size:12.5px; color:var(--muted); margin-top:3px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+  .acts{display:flex; gap:6px; flex:none}
+  @media (max-width:700px){
+    .row{grid-template-columns:auto 1fr; row-gap:10px}
+    .acts{grid-column:1 / -1; justify-content:flex-end; flex-wrap:wrap}
+  }
+  .empty{text-align:center; padding:44px 16px; color:var(--muted); border:1px dashed var(--line); border-radius:14px; background:#fcfdfb}
+  .empty b{display:block; color:var(--ink); margin-bottom:6px}
+
+  .toolbar{display:flex; gap:8px; flex-wrap:wrap; margin-top:20px; padding-top:16px; border-top:1px solid var(--line-2)}
+  .toolbar .spacer{flex:1}
+  .limit-note{margin-top:14px; font-size:13px; color:var(--warn); background:#fbf5e9; border:1px solid #f0e4cd; border-radius:11px; padding:11px 14px; display:flex; gap:10px; align-items:center; flex-wrap:wrap}
+  .limit-note .btn{margin-left:auto}
+
+  /* ---------- pricing ---------- */
+  .plans{display:grid; grid-template-columns:repeat(3,1fr); gap:18px; align-items:stretch}
+  @media (max-width:900px){ .plans{grid-template-columns:1fr; max-width:520px; margin:0 auto} }
+  .plan{background:#fff; border:1px solid var(--line); border-radius:18px; padding:26px 24px; display:flex; flex-direction:column; box-shadow:var(--shadow)}
+  .plan.hot{border:1.5px solid var(--ink); box-shadow:0 20px 44px rgba(28,44,41,.12); position:relative}
+  .plan.hot::before{content:"가장 많이 선택"; position:absolute; top:-11px; left:24px; background:var(--ink); color:#fff; font-size:11.5px; font-weight:700; letter-spacing:.04em; padding:4px 11px; border-radius:999px}
+  .plan h3{font-size:15px; letter-spacing:.08em; color:var(--sage-deep); text-transform:uppercase}
+  .plan .price{font-size:32px; font-weight:700; letter-spacing:-.03em; margin:10px 0 2px; color:var(--ink)}
+  .plan .price small{font-size:14px; font-weight:500; color:var(--muted); letter-spacing:0}
+  .plan .pdesc{font-size:13.5px; color:var(--muted); min-height:38px}
+  .plan ul{list-style:none; padding:0; margin:16px 0 22px; display:flex; flex-direction:column; gap:9px}
+  .plan li{font-size:14px; color:#33443c; display:flex; gap:9px; align-items:flex-start}
+  .plan li::before{content:""; width:16px; height:16px; flex:none; margin-top:4px; border-radius:50%;
+    background:#e7eee8 url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M4 8.4l2.6 2.4L12 5.6' stroke='%233f7a5c' stroke-width='1.9' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>") center/13px no-repeat}
+  .plan .btn{margin-top:auto}
+
+  /* ---------- faq ---------- */
+  .faq{display:flex; flex-direction:column; gap:10px; max-width:860px}
+  details{background:#fff; border:1px solid var(--line); border-radius:13px; padding:0 18px}
+  details[open]{border-color:#cfdad2}
+  summary{cursor:pointer; padding:16px 0; font-weight:600; font-size:15px; color:var(--ink); list-style:none; display:flex; justify-content:space-between; gap:12px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+"; color:var(--sage-deep); font-weight:400; font-size:19px; line-height:1}
+  details[open] summary::after{content:"–"}
+  details p{padding:0 0 16px; color:var(--muted); font-size:14.5px}
+
+  /* ---------- footer ---------- */
+  footer{background:var(--ink); color:#c2cec5; padding:52px 0 34px}
+  .f-top{display:flex; gap:34px; justify-content:space-between; flex-wrap:wrap; align-items:flex-start}
+  .f-brand{display:flex; gap:14px; align-items:center}
+  .f-brand img{height:52px; border-radius:9px}
+  .f-brand b{color:#fff; font-size:15px; letter-spacing:.16em; display:block}
+  .f-brand .sl{font-size:12.5px; color:#93a49a; margin-top:4px; max-width:360px; line-height:1.55}
+  .f-meta{font-size:13.5px; line-height:1.9; text-align:right}
+  .f-meta a{color:#e6ece7; text-decoration:underline; text-underline-offset:3px}
+  .f-meta .lbl{color:#8b9c92; font-size:12px; letter-spacing:.06em}
+  @media (max-width:640px){ .f-meta{text-align:left} }
+  .f-bot{margin-top:34px; padding-top:18px; border-top:1px solid rgba(255,255,255,.1); font-size:12px; color:#8b9c92; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap}
+
+  /* ---------- modal ---------- */
+  .modal{position:fixed; inset:0; z-index:80; display:none; align-items:center; justify-content:center; padding:18px}
+  .modal[open]{display:flex}
+  .modal-bg{position:absolute; inset:0; background:rgba(18,28,25,.58); backdrop-filter:blur(3px)}
+  .sheet{position:relative; background:#fff; border-radius:20px; width:100%; max-width:520px; max-height:90vh; overflow:auto; box-shadow:0 30px 80px rgba(0,0,0,.3)}
+  .sheet-head{padding:22px 24px 0; display:flex; gap:14px; align-items:flex-start}
+  .sheet-head img{height:42px; width:auto; border-radius:8px; flex:none}
+  .sheet-head h3{font-size:19px; letter-spacing:-.02em}
+  .sheet-head .sub{font-size:13px; color:var(--muted); margin-top:3px}
+  .x-btn{margin-left:auto; background:#f2f4f1; border:0; width:32px; height:32px; border-radius:50%; cursor:pointer; color:#556; font-size:16px; line-height:1; flex:none}
+  .x-btn:hover{background:#e7ebe6}
+  .sheet-body{padding:18px 24px 24px}
+  .sheet-body .lead{font-size:14.5px; color:#41524a}
+  .price-line{display:flex; align-items:baseline; gap:8px; margin:14px 0 4px}
+  .price-line b{font-size:27px; letter-spacing:-.03em; color:var(--ink)}
+  .price-line span{font-size:13.5px; color:var(--muted)}
+  .flist{list-style:none; padding:0; margin:14px 0 18px; display:flex; flex-direction:column; gap:8px}
+  .flist li{font-size:14px; color:#33443c; display:flex; gap:8px}
+  .flist li::before{content:"·"; color:var(--sage-deep); font-weight:700}
+  .mail-box{border:1px solid var(--line); border-radius:12px; padding:13px 14px; background:#fbfcfa; display:flex; gap:10px; align-items:center; flex-wrap:wrap}
+  .mail-box code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:13.5px; color:var(--ink); background:#fff; border:1px solid var(--line); border-radius:8px; padding:6px 10px; flex:1; min-width:200px; overflow:auto}
+  .modal-note{font-size:12px; color:#93a096; margin-top:12px; line-height:1.6}
+  .msg-text{width:100%; border:1px solid var(--line); border-radius:12px; padding:14px; font-family:inherit; font-size:14.5px; line-height:1.75; color:#26332e; background:#fbfcfa; min-height:170px; resize:vertical}
+  .msg-meta{display:flex; gap:8px; align-items:center; flex-wrap:wrap; font-size:12.5px; color:var(--muted); margin-bottom:10px}
+  .sheet-foot{display:flex; gap:9px; margin-top:16px; flex-wrap:wrap}
+  .sheet-foot .btn{flex:1; min-width:130px}
+
+  /* toast */
+  #toast{position:fixed; left:50%; bottom:26px; transform:translate(-50%,20px); background:var(--ink); color:#fff; font-size:14px; padding:12px 20px; border-radius:12px; box-shadow:0 12px 30px rgba(0,0,0,.25); opacity:0; pointer-events:none; transition:.22s ease; z-index:100; max-width:calc(100vw - 40px); text-align:center}
+  #toast.show{opacity:1; transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap head-in">
+    <a class="brand" href="#top" aria-label="케어브릿지 홈">
+      <img src="assets/corebridge_logo.png" alt="COREBRIDGE 코어브릿지" width="47" height="34">
+      <span class="brand-txt"><b>COREBRIDGE</b><span>CareBridge</span></span>
+    </a>
+    <nav class="nav-links" aria-label="주요 메뉴">
+      <a href="#features">기능</a>
+      <a href="#app">무료로 쓰기</a>
+      <a href="#pricing">요금제</a>
+      <a href="#faq">자주 묻는 질문</a>
+      <a class="btn btn-primary keep head-cta" href="#app">무료로 시작</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-in">
+      <div>
+        <span class="eyebrow">구독형 리텐션 플랫폼 · 설치 없이 브라우저에서</span>
+        <h1>놓친 재방문이<br><em>그 달 매출</em>입니다.</h1>
+        <p class="lead">펌·염색 주기, 수강권 만기, 약정·요금제 변경일, 정기 미용·점검. 1인 매장이 엑셀과 수첩에서 놓쳐 잃는 단골 매출을 케어브릿지가 D-7·D-Day 보드로 먼저 알려드립니다.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#app" style="padding:13px 24px">무료로 시작하기</a>
+          <button class="btn btn-ghost" id="heroSample" type="button" style="padding:13px 22px">샘플 데이터로 30초 체험</button>
+        </div>
+        <p class="hero-note">회원가입·카드 등록 없이 시작 · 고객 정보는 이 브라우저 안에만 저장됩니다</p>
+        <div class="hero-stats">
+          <div><b>15명</b>무료 관리 인원</div>
+          <div><b>D-7</b>도래 사전 알림</div>
+          <div><b>6개 업종</b>맞춤 안내 멘트</div>
+          <div><b>CSV·JSON</b>백업·복원</div>
+        </div>
+      </div>
+      <div class="preview" aria-hidden="true">
+        <div class="preview-top"><span>오늘의 케어 보드</span><b id="pvDate">—</b></div>
+        <div class="prow"><div class="who">김지은 <small>미용실 · 6주 주기</small></div><span class="pill d0">D-Day</span></div>
+        <div class="prow"><div class="who">박서준 <small>필라테스 · 수강권 만기</small></div><span class="pill d7">D-3</span></div>
+        <div class="prow"><div class="who">이하늘 <small>휴대폰 · 약정 점검</small></div><span class="pill d7">D-6</span></div>
+        <div class="prow"><div class="who">최민아 <small>펫샵 · 정기 미용</small></div><span class="pill late">D+2</span></div>
+        <div class="prow"><div class="who">정우성 <small>정비소 · 정기점검</small></div><span class="pill far">D-21</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="features">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">WHY CARE BRIDGE</div>
+        <h2>단골은 기억보다 주기가 먼저입니다</h2>
+        <p>머릿속으로 챙기던 재방문을 주기 계산과 문장 준비로 대신합니다. 고객 이름과 마지막 방문일만 넣으면 나머지는 보드가 정리합니다.</p>
+      </div>
+      <div class="cards">
+        <div class="card">
+          <div class="ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="M9 15h2M14 15h1.5"/></svg></div>
+          <h3>D-7 · D-Day 도래 보드</h3>
+          <p>마지막 방문일과 업종별 주기만 입력하면 다음 케어일이 자동 계산됩니다. 오늘·7일 이내·지난 고객이 한 줄씩 나뉘어 보입니다.</p>
+        </div>
+        <div class="card">
+          <div class="ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 11h10M4 16h7"/><path d="M17.5 14.5l2.5 2.5 3-3.5"/></svg></div>
+          <h3>업종별 안내 멘트 원클릭</h3>
+          <p>미용실·필라테스·휴대폰·펫샵·정비소마다 말투가 다릅니다. 상황(D-7·D-Day·지남)에 맞춘 문자·카톡 문장을 골라 복사만 하면 됩니다.</p>
+        </div>
+        <div class="card">
+          <div class="ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 4v10m0 0l4-4m-4 4l-4-4"/><path d="M5 18h14"/></svg></div>
+          <h3>CSV · JSON 백업과 복원</h3>
+          <p>브라우저 저장 데이터를 파일로 내려받아 보관하고, 기기를 바꿔도 그대로 되살립니다. 엑셀에서 열 수 있는 CSV도 함께.</p>
+        </div>
+        <div class="card">
+          <div class="ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3l8 4v6c0 4.2-3.3 7.3-8 8-4.7-.7-8-3.8-8-8V7l8-4z"/><path d="M9 12l2 2 4-4"/></svg></div>
+          <h3>내 브라우저에만 저장</h3>
+          <p>고객 정보는 서버로 보내지 않고 이 브라우저 저장소에만 남습니다. 회원가입도, 카드 등록도 없습니다.</p>
+        </div>
+        <div class="card">
+          <div class="ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></div>
+          <h3>5초 안에 시작</h3>
+          <p>샘플 데이터 버튼으로 실제 보드를 바로 보고, 마음에 들면 내 고객으로 바꾸면 됩니다. 교육할 직원도 없습니다.</p>
+        </div>
+        <div class="card">
+          <div class="ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 8V6a5 5 0 0110 0v2"/><rect x="4" y="8" width="16" height="12" rx="2.5"/><path d="M12 13v2"/></svg></div>
+          <h3>Pro·팀 플랜으로 확장</h3>
+          <p>인원 제한 없이, 직원 계정과 매장 단위 관리까지. 지금은 도입 문의 한 통이면 세팅을 함께 잡아드립니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="app" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">FREE STARTER</div>
+        <h2>지금 바로, 무료로 15명까지</h2>
+        <p>고객 이름과 마지막 방문일만 넣어 보세요. 저장은 이 브라우저에만 되고, 언제든 파일로 백업할 수 있습니다.</p>
+      </div>
+
+      <div class="app-shell">
+        <div class="app-bar">
+          <h2>케어 보드</h2>
+          <span class="stat"><b id="cntAll">0</b>명 관리 중 · 무료 한도 <b>15</b>명</span>
+          <div class="shop-field">
+            <label for="shopName" class="sr">사업장 이름</label>
+            <input id="shopName" type="text" maxlength="24" placeholder="사업장 이름 (멘트에 들어갑니다)">
+          </div>
+        </div>
+
+        <div class="app-body">
+          <div class="form-pane">
+            <h3 id="formTitle">고객 추가</h3>
+            <form id="custForm" autocomplete="off" novalidate>
+              <div class="field">
+                <label for="fName">고객 이름 <span style="color:#b3523c">*</span></label>
+                <input id="fName" type="text" maxlength="20" placeholder="예: 김지은" required>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="fIndustry">업종</label>
+                  <select id="fIndustry">
+                    <option value="hair">미용실 (펌·염색)</option>
+                    <option value="pilates">필라테스·PT (수강권)</option>
+                    <option value="mobile">휴대폰·렌탈 (약정)</option>
+                    <option value="pet">펫샵 (정기케어)</option>
+                    <option value="auto">정비소 (정기점검)</option>
+                    <option value="etc">기타 업종</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="fCycle">케어 주기(일)</label>
+                  <input id="fCycle" type="number" min="1" max="1095" step="1" value="42">
+                </div>
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="fLast">마지막 방문일</label>
+                  <input id="fLast" type="date">
+                </div>
+                <div class="field">
+                  <label for="fPhone">연락처 (선택)</label>
+                  <input id="fPhone" type="tel" maxlength="20" placeholder="010-0000-0000">
+                </div>
+              </div>
+              <div class="field">
+                <label for="fMemo">메모 (선택)</label>
+                <textarea id="fMemo" maxlength="120" placeholder="예: 컬 위주, 예약은 저녁 선호"></textarea>
+              </div>
+              <div class="form-actions">
+                <button class="btn btn-dark" type="submit" id="saveBtn">추가하기</button>
+                <button class="btn btn-outline" type="button" id="cancelEdit" hidden>취소</button>
+              </div>
+              <p class="hint">주기를 비우면 업종 기본값으로 계산합니다. 방문 완료를 누르면 오늘 기준으로 다시 시작됩니다.</p>
+            </form>
+            <div class="quick">
+              <button type="button" id="sampleBtn">샘플 데이터 불러오기</button>
+              <button type="button" id="todayListBtn">오늘 연락할 명단 복사</button>
+            </div>
+          </div>
+
+          <div class="list-pane">
+            <div class="list-head">
+              <div class="chips" role="group" aria-label="보드 필터">
+                <button class="chip" data-filter="all" aria-pressed="true" type="button">전체 <b id="cAll">0</b></button>
+                <button class="chip" data-filter="today" aria-pressed="false" type="button">오늘 <b id="cToday">0</b></button>
+                <button class="chip" data-filter="soon" aria-pressed="false" type="button">D-7 <b id="cSoon">0</b></button>
+                <button class="chip" data-filter="late" aria-pressed="false" type="button">지남 <b id="cLate">0</b></button>
+              </div>
+              <div class="search">
+                <label for="q" class="sr">고객 검색</label>
+                <input id="q" type="search" placeholder="이름·메모 검색">
+              </div>
+            </div>
+            <div class="meter" title="무료 한도 사용량"><i id="meterBar" style="width:0%"></i></div>
+            <div class="rows" id="rows"></div>
+            <div class="limit-note" id="limitNote" hidden>
+              <span>무료 Starter는 15명까지입니다. Pro는 인원 제한 없이 관리할 수 있습니다.</span>
+              <button class="btn btn-sage btn-sm" type="button" data-plan="pro">Pro 보기</button>
+            </div>
+
+            <div class="toolbar">
+              <button class="btn btn-outline btn-sm" type="button" id="csvBtn">CSV 내보내기</button>
+              <button class="btn btn-outline btn-sm" type="button" id="jsonBtn">JSON 백업</button>
+              <button class="btn btn-outline btn-sm" type="button" id="restoreBtn">JSON 복원</button>
+              <input type="file" id="fileInput" accept="application/json,.json" hidden>
+              <span class="spacer"></span>
+              <button class="btn btn-outline btn-sm" type="button" id="clearBtn">전체 삭제</button>
+              <button class="btn btn-sage btn-sm" type="button" data-plan="pro">Pro 업그레이드</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="pricing" style="background:#fff; border-top:1px solid var(--line); border-bottom:1px solid var(--line)">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">PLANS</div>
+        <h2>혼자 쓰는 매장부터 직원 여럿인 매장까지</h2>
+        <p>Starter는 계속 무료입니다. 인원이 늘고 매장 단위로 관리할 때만 올리시면 됩니다.</p>
+      </div>
+      <div class="plans">
+        <div class="plan">
+          <h3>Starter</h3>
+          <div class="price">0원 <small>/ 평생 무료</small></div>
+          <p class="pdesc">혼자 쓰는 1인 매장·프리랜서</p>
+          <ul>
+            <li>고객 최대 15명 관리</li>
+            <li>D-7 · D-Day 도래 보드</li>
+            <li>업종별 안내 멘트 원클릭 복사</li>
+            <li>CSV · JSON 백업과 복원</li>
+            <li>브라우저 로컬 저장</li>
+          </ul>
+          <a class="btn btn-outline btn-block" href="#app">무료로 시작</a>
+        </div>
+        <div class="plan hot">
+          <h3>Pro</h3>
+          <div class="price">월 19,000원</div>
+          <p class="pdesc">단골이 30명을 넘어가는 매장</p>
+          <ul>
+            <li>고객 인원 제한 없음</li>
+            <li>케어 주기 자동 추천 · 세분화 필터</li>
+            <li>멘트 문장 라이브러리 확장</li>
+            <li>정기 안내 발송 체크리스트</li>
+            <li>백업 자동 리마인드</li>
+          </ul>
+          <button class="btn btn-dark btn-block" type="button" data-plan="pro">도입 문의하기</button>
+        </div>
+        <div class="plan">
+          <h3>Team</h3>
+          <div class="price">월 49,000원</div>
+          <p class="pdesc">직원과 함께 고객을 나눠 맡는 매장</p>
+          <ul>
+            <li>Pro 기능 전체 포함</li>
+            <li>직원 계정 5개 · 담당 고객 배분</li>
+            <li>매장 공용 고객 보드</li>
+            <li>담당자별 연락 현황 확인</li>
+            <li>도입 세팅 · 이관 지원</li>
+          </ul>
+          <button class="btn btn-outline btn-block" type="button" data-plan="team">팀 플랜 문의</button>
+        </div>
+      </div>
+      <p style="margin-top:20px; font-size:13px; color:var(--muted)">* Pro·Team은 현재 도입 문의로 접수합니다. 결제 링크가 열리면 같은 화면에서 바로 시작하실 수 있습니다.</p>
+    </div>
+  </section>
+
+  <section class="block" id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="kicker">FAQ</div>
+        <h2>시작하기 전에 많이 묻는 것</h2>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>고객 정보는 어디에 저장되나요?</summary>
+          <p>이 브라우저의 저장소(localStorage)에만 남습니다. 서버로 전송하지 않으며, 회원가입이나 결제 정보도 받지 않습니다. 브라우저 데이터를 지우거나 다른 기기로 옮길 때는 JSON 백업으로 옮겨 주세요.</p>
+        </details>
+        <details>
+          <summary>주기는 어떻게 정하나요?</summary>
+          <p>업종을 고르면 기본 주기가 들어갑니다. 미용실 42일, 필라테스·PT 30일, 휴대폰·렌탈 365일, 펫샵 35일, 정비소 180일입니다. 고객마다 다르면 주기 칸을 직접 고쳐 주세요.</p>
+        </details>
+        <details>
+          <summary>안내 멘트는 그대로 보내도 되나요?</summary>
+          <p>상황(D-7·D-Day·지남)에 맞춰 문장이 만들어집니다. 복사한 뒤 이름·시간대만 손보시면 문자나 카카오톡으로 바로 보내실 수 있습니다.</p>
+        </details>
+        <details>
+          <summary>15명이 넘으면 어떻게 되나요?</summary>
+          <p>무료 Starter에서는 15명까지만 저장됩니다. 16번째 고객을 추가하면 Pro 안내가 열리고, 그때까지의 데이터는 그대로 남습니다. Pro는 인원 제한이 없습니다.</p>
+        </details>
+        <details>
+          <summary>직원과 같이 쓸 수 있나요?</summary>
+          <p>Team 플랜은 직원 계정 5개와 담당 고객 배분을 제공합니다. 직원별로 맡은 고객의 연락 현황을 따로 볼 수 있고, 매장 공용 보드로 함께 관리합니다.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-top">
+      <div class="f-brand">
+        <img src="assets/corebridge_logo.png" alt="COREBRIDGE 로고" width="72" height="52">
+        <div>
+          <b>COREBRIDGE</b>
+          <div class="sl">대표님과 시장을 이어주는 핵심 파트너, 코어브릿지가 끝까지 책임지고 함께하겠습니다.</div>
+        </div>
+      </div>
+      <div class="f-meta">
+        <div class="lbl">도입 · 제휴 문의</div>
+        <div><a href="mailto:bridgeco31@gmail.com">bridgeco31@gmail.com</a></div>
+        <div class="lbl" style="margin-top:10px">서비스</div>
+        <div>케어브릿지 CareBridge — 고객 재방문·정기케어 리텐션 관리</div>
+      </div>
+    </div>
+    <div class="f-bot">
+      <span>© 2026 COREBRIDGE. All rights reserved.</span>
+      <span>고객 데이터는 이용자의 브라우저에만 저장됩니다.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- plan modal -->
+<div class="modal" id="planModal" role="dialog" aria-modal="true" aria-labelledby="planTitle">
+  <div class="modal-bg" data-close="planModal"></div>
+  <div class="sheet">
+    <div class="sheet-head">
+      <img src="assets/corebridge_logo.png" alt="COREBRIDGE" width="58" height="42">
+      <div>
+        <h3 id="planTitle">Pro 플랜</h3>
+        <div class="sub" id="planSub">인원 제한 없이 관리하기</div>
+      </div>
+      <button class="x-btn" type="button" aria-label="닫기" data-close="planModal">✕</button>
+    </div>
+    <div class="sheet-body">
+      <p class="lead" id="planLead"></p>
+      <div class="price-line"><b id="planPrice">월 19,000원</b><span id="planPriceNote">부가세 포함 · 월 구독</span></div>
+      <ul class="flist" id="planFeatures"></ul>
+      <div id="checkoutSlot"></div>
+      <div class="mail-box" id="mailBox">
+        <code id="mailAddr">bridgeco31@gmail.com</code>
+        <button class="btn btn-sage btn-sm" type="button" id="copyMail">복사</button>
+      </div>
+      <div class="sheet-foot">
+        <button class="btn btn-primary" type="button" id="mailtoBtn">이메일로 도입 문의</button>
+      </div>
+      <p class="modal-note">문의 메일에는 매장 업종과 관리 중인 고객 수를 적어 주시면 세팅을 더 빠르게 도와드립니다. 코어브릿지 COREBRIDGE · bridgeco31@gmail.com</p>
+    </div>
+  </div>
+</div>
+
+<!-- message modal -->
+<div class="modal" id="msgModal" role="dialog" aria-modal="true" aria-labelledby="msgTitle">
+  <div class="modal-bg" data-close="msgModal"></div>
+  <div class="sheet">
+    <div class="sheet-head">
+      <div>
+        <h3 id="msgTitle">안내 멘트</h3>
+        <div class="sub" id="msgSub">—</div>
+      </div>
+      <button class="x-btn" type="button" aria-label="닫기" data-close="msgModal">✕</button>
+    </div>
+    <div class="sheet-body">
+      <div class="msg-meta" id="msgMeta"></div>
+      <label for="msgText" class="sr">안내 멘트</label>
+      <textarea class="msg-text" id="msgText" readonly></textarea>
+      <div class="sheet-foot">
+        <button class="btn btn-dark" type="button" id="copyMsg">멘트 복사</button>
+        <button class="btn btn-outline" type="button" id="markDone">방문 완료 처리</button>
+      </div>
+      <p class="modal-note">복사한 문장은 이름·시간대만 고쳐 문자나 카카오톡으로 보내시면 됩니다.</p>
+    </div>
+  </div>
+</div>
+
+<!-- confirm modal -->
+<div class="modal" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="cfTitle">
+  <div class="modal-bg" data-close="confirmModal"></div>
+  <div class="sheet" style="max-width:440px">
+    <div class="sheet-head">
+      <div><h3 id="cfTitle">확인</h3><div class="sub" id="cfSub"></div></div>
+      <button class="x-btn" type="button" aria-label="닫기" data-close="confirmModal">✕</button>
+    </div>
+    <div class="sheet-body">
+      <div class="sheet-foot">
+        <button class="btn btn-dark" type="button" id="cfOk">확인</button>
+        <button class="btn btn-outline" type="button" data-close="confirmModal">취소</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+'use strict';
+(function () {
+  /* ============================================================
+     CTA 설정 — 결제 링크가 생기면 CHECKOUT_URL에 넣으면
+     같은 모달에서 '바로 시작하기' 버튼으로 바뀝니다.
+     ============================================================ */
+  var CTA_CONFIG = {
+    CHECKOUT_URL: '',
+    EMAIL: 'bridgeco31@gmail.com',
+    FREE_LIMIT: 15,
+    STORE_KEY: 'carebridge.v1'
+  };
+
+  var INDUSTRY = {
+    hair:    { label: '미용실',            short: '미용실 · 펌·염색',  cycle: 42,  term: '시술' },
+    pilates: { label: '필라테스·PT',       short: '필라테스 · 수강권', cycle: 30,  term: '수강권 만기' },
+    mobile:  { label: '휴대폰·렌탈',       short: '휴대폰 · 약정 점검', cycle: 365, term: '약정·요금제 점검' },
+    pet:     { label: '펫샵',              short: '펫샵 · 정기 미용',  cycle: 35,  term: '정기 미용' },
+    auto:    { label: '정비소',            short: '정비소 · 정기점검', cycle: 180, term: '정기점검' },
+    etc:     { label: '기타 업종',          short: '기타 · 정기 케어',  cycle: 30,  term: '케어' }
+  };
+
+  var BODY = {
+    hair: '지난번 다녀가신 뒤 {weeks}주가 지났습니다. 지금쯤 모양이 풀리기 시작할 시기라 미리 자리를 잡아두시면 좋습니다. 이번 주는 평일 저녁과 주말 오전이 조금 비어 있어요.',
+    pilates: '수강권이 끊기면 다시 몸 만드는데 시간이 더 걸립니다. 만기 전에 이어서 등록하실 수 있게 자리를 미리 잡아두겠습니다. 이번 주에 가능한 시간대를 알려주세요.',
+    mobile: '지금 쓰시는 요금제와 약정 조건을 그대로 두면 손해 보는 구간이 있는지 한 번 봐드리려고 연락드렸습니다. 5분이면 확인됩니다.',
+    pet: '아이 미용 주기가 돌아왔습니다. 예약이 몰리는 시간대는 마감이 빨라서 미리 잡아두시는 편이 좋습니다.',
+    auto: '이번 시기에 점검이 필요한 구간입니다. 엔진오일과 타이어 상태까지 같이 봐드리고, 대기 없이 입고되도록 시간을 잡아두겠습니다.',
+    etc: '다음 케어 시기가 돌아왔습니다. 미리 예약해 두시면 대기 없이 진행됩니다.'
+  };
+
+  var state = { shop: '', customers: [], filter: 'all', q: '', editingId: null };
+  var pendingDoneId = null;
+  var cfCallback = null;
+
+  /* ---------- helpers ---------- */
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $$(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function toISO(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function parseISO(s) {
+    var p = String(s || '').split('-');
+    if (p.length !== 3) return null;
+    var y = parseInt(p[0], 10), m = parseInt(p[1], 10), d = parseInt(p[2], 10);
+    if (!y || !m || !d) return null;
+    var dt = new Date(y, m - 1, d, 12, 0, 0, 0);
+    if (isNaN(dt.getTime())) return null;
+    if (dt.getFullYear() !== y || dt.getMonth() !== m - 1 || dt.getDate() !== d) return null;
+    return dt;
+  }
+  function addDays(iso, n) {
+    var d = parseISO(iso);
+    if (!d) return null;
+    d.setDate(d.getDate() + n);
+    return toISO(d);
+  }
+  function dayDiff(aIso, bIso) {
+    var a = parseISO(aIso), b = parseISO(bIso);
+    if (!a || !b) return null;
+    return Math.round((a.getTime() - b.getTime()) / 86400000);
+  }
+  function today() { return toISO(new Date()); }
+  function fmtDate(iso) {
+    var d = parseISO(iso);
+    if (!d) return iso || '-';
+    return (d.getMonth() + 1) + '월 ' + d.getDate() + '일';
+  }
+  function fmtDateFull(iso) {
+    var d = parseISO(iso);
+    if (!d) return iso || '-';
+    return d.getFullYear() + '.' + pad(d.getMonth() + 1) + '.' + pad(d.getDate());
+  }
+  var WD = ['일', '월', '화', '수', '목', '금', '토'];
+  function weekday(iso) { var d = parseISO(iso); return d ? WD[d.getDay()] + '요일' : ''; }
+  function uid() { return 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+
+  function toast(msg) {
+    var t = $('#toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { t.classList.remove('show'); }, 2600);
+  }
+
+  function copyText(text) {
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, ta.value.length);
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(function () { return true; }).catch(function () { return fallback(); });
+    }
+    return Promise.resolve(fallback());
+  }
+
+  /* ---------- due calculations ---------- */
+  function cycleOf(c) {
+    var n = parseInt(c.cycleDays, 10);
+    if (!n || n < 1) n = (INDUSTRY[c.industry] || INDUSTRY.etc).cycle;
+    return n;
+  }
+  function dueOf(c) { return addDays(c.lastVisit, cycleOf(c)); }
+  function ddayOf(c) { return dayDiff(dueOf(c), today()); }
+  function bucketOf(c) {
+    var d = ddayOf(c);
+    if (d === null) return 'far';
+    if (d < 0) return 'late';
+    if (d === 0) return 'today';
+    if (d <= 7) return 'soon';
+    return 'far';
+  }
+  function ddayLabel(c) {
+    var d = ddayOf(c);
+    if (d === null) return '—';
+    if (d === 0) return 'D-Day';
+    return d > 0 ? 'D-' + d : 'D+' + (-d);
+  }
+
+  /* ---------- storage ---------- */
+  function save() {
+    try {
+      localStorage.setItem(CTA_CONFIG.STORE_KEY, JSON.stringify({
+        version: 1, shop: state.shop, customers: state.customers, savedAt: new Date().toISOString()
+      }));
+    } catch (e) { /* storage unavailable: keep in-memory only */ }
+  }
+  function load() {
+    try {
+      var raw = localStorage.getItem(CTA_CONFIG.STORE_KEY);
+      if (!raw) return;
+      var o = JSON.parse(raw);
+      if (!o) return;
+      if (typeof o.shop === 'string') state.shop = o.shop;
+      if (Array.isArray(o.customers)) state.customers = o.customers.filter(validCustomer);
+    } catch (e) { /* ignore corrupt storage */ }
+  }
+  function validCustomer(c) {
+    return c && typeof c === 'object' && typeof c.name === 'string' && c.name.trim() &&
+      typeof c.lastVisit === 'string' && !!parseISO(c.lastVisit);
+  }
+
+  /* ---------- messages ---------- */
+  function buildMessage(c) {
+    var ind = INDUSTRY[c.industry] || INDUSTRY.etc;
+    var due = dueOf(c);
+    var d = ddayOf(c);
+    var shop = (state.shop || '').trim();
+    var who = shop ? shop + '입니다. ' : '';
+    var open;
+    var call = c.name + ' 고객님, ';
+    if (d === null) {
+      open = call + who + '다음 ' + ind.term + ' 시기를 안내드립니다.';
+    } else if (d > 0) {
+      open = call + who + ind.term + ' 시기가 ' + d + '일 앞으로 다가왔어요. 예정일은 ' + fmtDate(due) + '(' + weekday(due) + ')입니다.';
+    } else if (d === 0) {
+      open = call + who + '오늘 ' + fmtDate(due) + '(' + weekday(due) + ')이 다음 ' + ind.term + ' 예정일이에요.';
+    } else {
+      open = call + who + fmtDate(due) + '이 다음 ' + ind.term + ' 예정일이었는데 ' + (-d) + '일 지났습니다.';
+    }
+    var weeks = Math.max(1, Math.round(cycleOf(c) / 7));
+    var body = (BODY[c.industry] || BODY.etc).replace('{weeks}', weeks);
+    return open + ' ' + body + '\n\n편하실 때 답장 한 줄만 주세요. 감사합니다.';
+  }
+
+  /* ---------- rendering ---------- */
+  function render() {
+    var all = state.customers.slice().sort(function (a, b) {
+      var da = ddayOf(a), db = ddayOf(b);
+      if (da === null) da = 99999;
+      if (db === null) db = 99999;
+      return da - db || a.name.localeCompare(b.name, 'ko');
+    });
+
+    var counts = { all: all.length, today: 0, soon: 0, late: 0 };
+    all.forEach(function (c) {
+      var b = bucketOf(c);
+      if (b === 'today') counts.today++;
+      else if (b === 'soon') counts.soon++;
+      else if (b === 'late') counts.late++;
+    });
+    $('#cAll').textContent = counts.all;
+    $('#cToday').textContent = counts.today;
+    $('#cSoon').textContent = counts.soon;
+    $('#cLate').textContent = counts.late;
+    $('#cntAll').textContent = counts.all;
+    $('#meterBar').style.width = Math.min(100, (counts.all / CTA_CONFIG.FREE_LIMIT) * 100) + '%';
+    $('#limitNote').hidden = counts.all < CTA_CONFIG.FREE_LIMIT;
+
+    var q = state.q.trim().toLowerCase();
+    var rows = all.filter(function (c) {
+      var b = bucketOf(c);
+      if (state.filter === 'today' && b !== 'today') return false;
+      if (state.filter === 'soon' && b !== 'soon') return false;
+      if (state.filter === 'late' && b !== 'late') return false;
+      if (q) {
+        var hay = (c.name + ' ' + (c.memo || '') + ' ' + (c.phone || '') + ' ' + (INDUSTRY[c.industry] || INDUSTRY.etc).label).toLowerCase();
+        if (hay.indexOf(q) === -1) return false;
+      }
+      return true;
+    });
+
+    var host = $('#rows');
+    if (!rows.length) {
+      host.innerHTML = '<div class="empty">' +
+        (counts.all ? '<b>조건에 맞는 고객이 없습니다</b>필터를 바꾸거나 검색어를 지워 보세요.' :
+          '<b>아직 등록된 고객이 없습니다</b>왼쪽에서 고객을 추가하거나 <span style="color:#33544a;font-weight:600">샘플 데이터 불러오기</span>를 눌러 보세요.') +
+        '</div>';
+      return;
+    }
+
+    host.innerHTML = rows.map(function (c) {
+      var b = bucketOf(c);
+      var ind = INDUSTRY[c.industry] || INDUSTRY.etc;
+      var due = dueOf(c);
+      var cls = b === 'today' ? 'row today' : (b === 'late' ? 'row late' : 'row');
+      var bcls = b === 'today' ? 'badge-day today' : (b === 'late' ? 'badge-day late' : 'badge-day');
+      var memo = [];
+      memo.push('예정 ' + fmtDateFull(due));
+      memo.push(cycleOf(c) + '일 주기');
+      if (c.phone) memo.push(esc(c.phone));
+      if (c.memo) memo.push(esc(c.memo));
+      return '<div class="' + cls + '" data-id="' + esc(c.id) + '">' +
+        '<div class="' + bcls + '"><b>' + esc(ddayLabel(c)) + '</b><span>' + (b === 'late' ? '지남' : b === 'today' ? '오늘' : '예정') + '</span></div>' +
+        '<div class="who"><div class="nm">' + esc(c.name) + '<span class="tag">' + esc(ind.short) + '</span></div>' +
+        '<div class="meta">' + memo.join(' · ') + '</div></div>' +
+        '<div class="acts">' +
+        '<button class="btn btn-sage btn-sm" type="button" data-act="msg">안내 멘트</button>' +
+        '<button class="btn btn-outline btn-sm" type="button" data-act="done">방문 완료</button>' +
+        '<button class="btn btn-outline btn-sm" type="button" data-act="edit">수정</button>' +
+        '<button class="btn btn-outline btn-sm" type="button" data-act="del" aria-label="삭제">삭제</button>' +
+        '</div></div>';
+    }).join('');
+  }
+
+  /* ---------- form ---------- */
+  function resetForm() {
+    state.editingId = null;
+    $('#fName').value = '';
+    $('#fPhone').value = '';
+    $('#fMemo').value = '';
+    $('#fIndustry').value = 'hair';
+    $('#fCycle').value = INDUSTRY.hair.cycle;
+    $('#fLast').value = today();
+    $('#saveBtn').textContent = '추가하기';
+    $('#formTitle').textContent = '고객 추가';
+    $('#cancelEdit').hidden = true;
+  }
+
+  function startEdit(id) {
+    var c = state.customers.filter(function (x) { return x.id === id; })[0];
+    if (!c) return;
+    state.editingId = id;
+    $('#fName').value = c.name || '';
+    $('#fPhone').value = c.phone || '';
+    $('#fMemo').value = c.memo || '';
+    $('#fIndustry').value = INDUSTRY[c.industry] ? c.industry : 'etc';
+    $('#fCycle').value = cycleOf(c);
+    $('#fLast').value = c.lastVisit || today();
+    $('#saveBtn').textContent = '수정 저장';
+    $('#formTitle').textContent = '고객 수정';
+    $('#cancelEdit').hidden = false;
+    $('#fName').focus();
+    window.scrollTo({ top: $('#app').offsetTop - 40, behavior: 'smooth' });
+  }
+
+  $('#custForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = $('#fName').value.trim();
+    if (!name) { toast('고객 이름을 넣어 주세요.'); $('#fName').focus(); return; }
+    var last = $('#fLast').value || today();
+    if (!parseISO(last)) { toast('마지막 방문일을 확인해 주세요.'); return; }
+    var cycle = parseInt($('#fCycle').value, 10);
+    if (!cycle || cycle < 1) cycle = (INDUSTRY[$('#fIndustry').value] || INDUSTRY.etc).cycle;
+
+    if (state.editingId) {
+      var c = state.customers.filter(function (x) { return x.id === state.editingId; })[0];
+      if (c) {
+        c.name = name;
+        c.phone = $('#fPhone').value.trim();
+        c.memo = $('#fMemo').value.trim();
+        c.industry = $('#fIndustry').value;
+        c.cycleDays = cycle;
+        c.lastVisit = last;
+      }
+      save(); resetForm(); render();
+      toast('수정했습니다.');
+      return;
+    }
+
+    if (state.customers.length >= CTA_CONFIG.FREE_LIMIT) {
+      openPlan('pro', '무료 한도 도달');
+      return;
+    }
+
+    state.customers.push({
+      id: uid(), name: name, phone: $('#fPhone').value.trim(),
+      industry: $('#fIndustry').value, cycleDays: cycle,
+      lastVisit: last, memo: $('#fMemo').value.trim(), createdAt: today()
+    });
+    save(); resetForm(); render();
+    toast(name + ' 고객을 추가했습니다. 다음 예정일 ' + fmtDateFull(dueOf(state.customers[state.customers.length - 1])));
+  });
+
+  $('#cancelEdit').addEventListener('click', function () { resetForm(); });
+  $('#fIndustry').addEventListener('change', function () {
+    var ind = INDUSTRY[this.value] || INDUSTRY.etc;
+    $('#fCycle').value = ind.cycle;
+  });
+
+  /* ---------- row actions ---------- */
+  $('#rows').addEventListener('click', function (e) {
+    var btn = e.target.closest('button[data-act]');
+    if (!btn) return;
+    var row = btn.closest('.row');
+    var id = row && row.getAttribute('data-id');
+    var c = state.customers.filter(function (x) { return x.id === id; })[0];
+    if (!c) return;
+    var act = btn.getAttribute('data-act');
+    if (act === 'msg') openMsg(c);
+    else if (act === 'done') markDone(c);
+    else if (act === 'edit') startEdit(id);
+    else if (act === 'del') {
+      openConfirm('고객을 삭제할까요?', c.name + ' 고객의 기록이 이 브라우저에서 지워집니다.', function () {
+        state.customers = state.customers.filter(function (x) { return x.id !== id; });
+        save(); render(); toast('삭제했습니다.');
+      });
+    }
+  });
+
+  function markDone(c) {
+    c.lastVisit = today();
+    save(); render();
+    toast(c.name + ' 방문 완료 · 다음 예정일 ' + fmtDateFull(dueOf(c)));
+  }
+
+  /* ---------- filters ---------- */
+  $$('.chip').forEach(function (chip) {
+    chip.addEventListener('click', function () {
+      state.filter = chip.getAttribute('data-filter');
+      $$('.chip').forEach(function (x) { x.setAttribute('aria-pressed', String(x === chip)); });
+      render();
+    });
+  });
+  $('#q').addEventListener('input', function () { state.q = this.value; render(); });
+
+  /* ---------- shop name ---------- */
+  $('#shopName').addEventListener('input', function () {
+    state.shop = this.value;
+    save();
+  });
+
+  /* ---------- backup ---------- */
+  function download(filename, content, mime) {
+    var blob = new Blob([content], { type: mime || 'text/plain;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+  }
+  function stamp() {
+    var d = new Date();
+    return '' + d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate());
+  }
+
+  $('#csvBtn').addEventListener('click', function () {
+    if (!state.customers.length) { toast('내보낼 고객이 없습니다.'); return; }
+    var head = ['이름', '연락처', '업종', '케어주기(일)', '마지막방문', '다음예정일', 'D-day', '메모'];
+    var lines = [head.join(',')];
+    state.customers.slice().sort(function (a, b) { return ddayOf(a) - ddayOf(b); }).forEach(function (c) {
+      lines.push([
+        c.name, c.phone || '', (INDUSTRY[c.industry] || INDUSTRY.etc).label, cycleOf(c),
+        c.lastVisit, dueOf(c), ddayLabel(c), c.memo || ''
+      ].map(function (v) {
+        var s = String(v == null ? '' : v);
+        return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+      }).join(','));
+    });
+    download('carebridge-' + stamp() + '.csv', '\ufeff' + lines.join('\r\n'), 'text/csv;charset=utf-8');
+    toast('CSV 파일을 내려받았습니다.');
+  });
+
+  $('#jsonBtn').addEventListener('click', function () {
+    var data = { app: 'CareBridge', version: 1, exportedAt: new Date().toISOString(), shop: state.shop, customers: state.customers };
+    download('carebridge-backup-' + stamp() + '.json', JSON.stringify(data, null, 2), 'application/json;charset=utf-8');
+    toast('JSON 백업을 내려받았습니다.');
+  });
+
+  $('#restoreBtn').addEventListener('click', function () { $('#fileInput').click(); });
+  $('#fileInput').addEventListener('change', function () {
+    var file = this.files && this.files[0];
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      var parsed = null;
+      try { parsed = JSON.parse(String(reader.result)); } catch (err) { parsed = null; }
+      if (!parsed || !Array.isArray(parsed.customers)) { toast('케어브릿지 백업 파일이 아닙니다.'); return; }
+      var list = parsed.customers.filter(validCustomer).slice(0, 2000);
+      if (!list.length) { toast('복원할 고객이 없습니다.'); return; }
+      openConfirm('백업을 복원할까요?', '고객 ' + list.length + '명을 불러옵니다. 지금 있는 ' + state.customers.length + '명은 대체됩니다.', function () {
+        state.customers = list.map(function (c) {
+          return {
+            id: c.id || uid(), name: String(c.name).slice(0, 20), phone: String(c.phone || '').slice(0, 20),
+            industry: INDUSTRY[c.industry] ? c.industry : 'etc', cycleDays: parseInt(c.cycleDays, 10) || (INDUSTRY[c.industry] || INDUSTRY.etc).cycle,
+            lastVisit: c.lastVisit, memo: String(c.memo || '').slice(0, 120), createdAt: c.createdAt || today()
+          };
+        });
+        if (typeof parsed.shop === 'string') { state.shop = parsed.shop; $('#shopName').value = parsed.shop; }
+        save(); render(); toast('고객 ' + list.length + '명을 복원했습니다.');
+      });
+    };
+    reader.readAsText(file);
+    this.value = '';
+  });
+
+  $('#clearBtn').addEventListener('click', function () {
+    if (!state.customers.length) { toast('지울 기록이 없습니다.'); return; }
+    openConfirm('전체 기록을 삭제할까요?', '고객 ' + state.customers.length + '명의 기록이 이 브라우저에서 지워집니다. 되돌릴 수 없습니다.', function () {
+      state.customers = []; save(); render(); toast('전체 기록을 삭제했습니다.');
+    });
+  });
+
+  /* ---------- sample data ---------- */
+  function sampleData() {
+    var t = today();
+    function rel(n) { return addDays(t, n); }
+    return [
+      { name: '김지은', industry: 'hair', cycleDays: 42, lastVisit: rel(-42), phone: '010-2811-4470', memo: '컬 위주, 저녁 예약 선호' },
+      { name: '박서준', industry: 'pilates', cycleDays: 30, lastVisit: rel(-27), phone: '010-3345-1188', memo: '주 2회, 무릎 부상 이력' },
+      { name: '이하늘', industry: 'mobile', cycleDays: 365, lastVisit: rel(-359), phone: '010-7702-6613', memo: '약정 2년차, 기기변경 문의' },
+      { name: '최민아', industry: 'pet', cycleDays: 35, lastVisit: rel(-37), phone: '010-4419-9082', memo: '말티즈 · 미용 예민함' },
+      { name: '정우성', industry: 'auto', cycleDays: 180, lastVisit: rel(-159), phone: '010-5563-2271', memo: 'SUV 디젤, 엔진오일' },
+      { name: '한소연', industry: 'hair', cycleDays: 56, lastVisit: rel(-30), phone: '010-6621-7734', memo: '염색만, 뿌리염색' },
+      { name: '오세훈', industry: 'etc', cycleDays: 21, lastVisit: rel(-5), phone: '', memo: '정기 구매 · 월 2회' }
+    ].map(function (c) {
+      c.id = uid(); c.createdAt = t; return c;
+    });
+  }
+
+  function loadSample() {
+    state.customers = sampleData();
+    if (!state.shop) { state.shop = '온기 살롱'; $('#shopName').value = state.shop; }
+    state.filter = 'all'; state.q = ''; $('#q').value = '';
+    $$('.chip').forEach(function (x) { x.setAttribute('aria-pressed', String(x.getAttribute('data-filter') === 'all')); });
+    save(); render();
+    toast('샘플 고객 ' + state.customers.length + '명을 불러왔습니다.');
+    window.scrollTo({ top: $('#app').offsetTop - 40, behavior: 'smooth' });
+  }
+  $('#sampleBtn').addEventListener('click', loadSample);
+  $('#heroSample').addEventListener('click', loadSample);
+
+  $('#todayListBtn').addEventListener('click', function () {
+    var list = state.customers.filter(function (c) {
+      var b = bucketOf(c); return b === 'today' || b === 'soon' || b === 'late';
+    }).sort(function (a, b) { return ddayOf(a) - ddayOf(b); });
+    if (!list.length) { toast('오늘 연락할 고객이 없습니다.'); return; }
+    var head = '[케어브릿지] ' + fmtDateFull(today()) + ' 연락 명단 ' + list.length + '명';
+    var body = list.map(function (c, i) {
+      var ind = INDUSTRY[c.industry] || INDUSTRY.etc;
+      return (i + 1) + '. ' + c.name + ' (' + ind.label + ', ' + ddayLabel(c) + ', 예정 ' + fmtDate(dueOf(c)) + ')' + (c.phone ? ' ' + c.phone : '');
+    }).join('\n');
+    copyText(head + '\n' + body).then(function (ok) {
+      toast(ok ? '연락 명단 ' + list.length + '명을 복사했습니다.' : '복사에 실패했습니다. 브라우저 권한을 확인해 주세요.');
+    });
+  });
+
+  /* ---------- plan modal ---------- */
+  var PLAN = {
+    pro: {
+      title: 'Pro 플랜', sub: '인원 제한 없이 관리하기', price: '월 19,000원',
+      lead: '단골이 30명을 넘어가는 매장에 맞춘 플랜입니다. 15명 제한 없이 전 고객의 케어 주기를 한 보드에서 관리합니다.',
+      features: ['고객 인원 제한 없음', '케어 주기 자동 추천 · 세분화 필터', '멘트 문장 라이브러리 확장', '정기 안내 발송 체크리스트', '백업 자동 리마인드']
+    },
+    team: {
+      title: '팀 플랜', sub: '직원과 함께 고객을 나눠 맡기', price: '월 49,000원',
+      lead: '직원 5명이 각자 맡은 고객을 관리하고, 매장 전체 보드로 함께 봅니다. 도입 세팅과 기존 데이터 이관을 도와드립니다.',
+      features: ['Pro 기능 전체 포함', '직원 계정 5개 · 담당 고객 배분', '매장 공용 고객 보드', '담당자별 연락 현황 확인', '도입 세팅 · 이관 지원']
+    }
+  };
+
+  function openPlan(kind, reason) {
+    var p = PLAN[kind] || PLAN.pro;
+    if (kind !== 'team') kind = 'pro';
+    $('#planTitle').textContent = p.title;
+    $('#planSub').textContent = reason ? reason + ' · ' + p.sub : p.sub;
+    $('#planLead').textContent = p.lead;
+    $('#planPrice').textContent = p.price;
+    $('#planFeatures').innerHTML = p.features.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('');
+
+    var slot = $('#checkoutSlot');
+    var url = (CTA_CONFIG.CHECKOUT_URL || '').trim();
+    if (url) {
+      slot.innerHTML = '<a class="btn btn-primary btn-block" href="' + esc(url) + '" target="_blank" rel="noopener">바로 시작하기</a>';
+      $('#mailBox').hidden = true;
+      $('#mailtoBtn').hidden = true;
+    } else {
+      slot.innerHTML = '';
+      $('#mailBox').hidden = false;
+      $('#mailtoBtn').hidden = false;
+    }
+    var subject = encodeURIComponent('[케어브릿지] ' + p.title + ' 도입 문의');
+    var bodyText = encodeURIComponent('안녕하세요. 케어브릿지 ' + p.title + ' 도입을 문의드립니다.\n\n· 업종: \n· 관리 중인 고객 수: \n· 연락 받으실 번호: \n\n감사합니다.');
+    $('#mailtoBtn').onclick = function () {
+      window.location.href = 'mailto:' + CTA_CONFIG.EMAIL + '?subject=' + subject + '&body=' + bodyText;
+    };
+    openModal('planModal');
+  }
+
+  $$('[data-plan]').forEach(function (b) {
+    b.addEventListener('click', function () { openPlan(b.getAttribute('data-plan')); });
+  });
+  $('#copyMail').addEventListener('click', function () {
+    copyText(CTA_CONFIG.EMAIL).then(function (ok) {
+      toast(ok ? '이메일 주소 ' + CTA_CONFIG.EMAIL + ' 를 복사했습니다.' : '복사에 실패했습니다.');
+    });
+  });
+
+  /* ---------- message modal ---------- */
+  function openMsg(c) {
+    pendingDoneId = c.id;
+    var ind = INDUSTRY[c.industry] || INDUSTRY.etc;
+    $('#msgTitle').textContent = c.name + ' · 안내 멘트';
+    $('#msgSub').textContent = ind.label + ' · ' + cycleOf(c) + '일 주기 · 다음 예정 ' + fmtDateFull(dueOf(c));
+    $('#msgMeta').innerHTML = '<span class="pill ' + (bucketOf(c) === 'today' ? 'd0' : bucketOf(c) === 'late' ? 'late' : 'd7') + '">' + esc(ddayLabel(c)) + '</span>' +
+      '<span>' + esc(weekday(dueOf(c))) + ' 예정</span>' + (c.memo ? '<span>· ' + esc(c.memo) + '</span>' : '');
+    $('#msgText').value = buildMessage(c);
+    openModal('msgModal');
+  }
+  $('#copyMsg').addEventListener('click', function () {
+    copyText($('#msgText').value).then(function (ok) {
+      toast(ok ? '안내 멘트를 복사했습니다. 문자·카톡에 붙여넣으세요.' : '복사에 실패했습니다. 문장을 길게 눌러 직접 복사해 주세요.');
+    });
+  });
+  $('#markDone').addEventListener('click', function () {
+    var c = state.customers.filter(function (x) { return x.id === pendingDoneId; })[0];
+    if (c) { markDone(c); closeModal('msgModal'); }
+  });
+
+  /* ---------- modal plumbing ---------- */
+  function openModal(id) {
+    var m = document.getElementById(id);
+    if (!m) return;
+    m.setAttribute('open', '');
+    document.body.style.overflow = 'hidden';
+    var btn = m.querySelector('.x-btn');
+    if (btn) btn.focus();
+  }
+  function closeModal(id) {
+    var m = document.getElementById(id);
+    if (!m) return;
+    m.removeAttribute('open');
+    document.body.style.overflow = '';
+  }
+  $$('[data-close]').forEach(function (el) {
+    el.addEventListener('click', function () { closeModal(el.getAttribute('data-close')); });
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { ['planModal', 'msgModal', 'confirmModal'].forEach(closeModal); }
+  });
+  function openConfirm(title, sub, cb) {
+    $('#cfTitle').textContent = title;
+    $('#cfSub').textContent = sub || '';
+    cfCallback = cb;
+    openModal('confirmModal');
+  }
+  $('#cfOk').addEventListener('click', function () {
+    var cb = cfCallback; cfCallback = null;
+    closeModal('confirmModal');
+    if (typeof cb === 'function') cb();
+  });
+
+  /* ---------- boot ---------- */
+  function boot() {
+    $('#pvDate').textContent = fmtDateFull(today()) + ' ' + weekday(today());
+    $('#fLast').value = today();
+    if ($('#fCycle').value === '') $('#fCycle').value = INDUSTRY.hair.cycle;
+    load();
+    $('#shopName').value = state.shop;
+    render();
+  }
+  boot();
+})();
+</script>
+</body>
+</html>
