@@ -425,7 +425,7 @@
                 </div>
                 <div class="field">
                   <label for="fPhone">연락처 (선택)</label>
-                  <input id="fPhone" type="tel" maxlength="20" placeholder="010-0000-0000">
+                  <input id="fPhone" type="tel" maxlength="20" placeholder="연락처 (선택 입력)">
                 </div>
               </div>
               <div class="field">
@@ -1106,12 +1106,12 @@
     var t = today();
     function rel(n) { return addDays(t, n); }
     return [
-      { name: '김지은', industry: 'hair', cycleDays: 42, lastVisit: rel(-42), phone: '010-2811-4470', memo: '컬 위주, 저녁 예약 선호' },
-      { name: '박서준', industry: 'pilates', cycleDays: 30, lastVisit: rel(-27), phone: '010-3345-1188', memo: '주 2회, 무릎 부상 이력' },
-      { name: '이하늘', industry: 'mobile', cycleDays: 365, lastVisit: rel(-359), phone: '010-7702-6613', memo: '약정 2년차, 기기변경 문의' },
-      { name: '최민아', industry: 'pet', cycleDays: 35, lastVisit: rel(-37), phone: '010-4419-9082', memo: '말티즈 · 미용 예민함' },
-      { name: '정우성', industry: 'auto', cycleDays: 180, lastVisit: rel(-159), phone: '010-5563-2271', memo: 'SUV 디젤, 엔진오일' },
-      { name: '한소연', industry: 'hair', cycleDays: 56, lastVisit: rel(-30), phone: '010-6621-7734', memo: '염색만, 뿌리염색' },
+      { name: '김지은', industry: 'hair', cycleDays: 42, lastVisit: rel(-42), phone: '', memo: '컬 위주, 저녁 예약 선호' },
+      { name: '박서준', industry: 'pilates', cycleDays: 30, lastVisit: rel(-27), phone: '', memo: '주 2회, 무릎 부상 이력' },
+      { name: '이하늘', industry: 'mobile', cycleDays: 365, lastVisit: rel(-359), phone: '', memo: '약정 2년차, 기기변경 문의' },
+      { name: '최민아', industry: 'pet', cycleDays: 35, lastVisit: rel(-37), phone: '', memo: '말티즈 · 미용 예민함' },
+      { name: '정우성', industry: 'auto', cycleDays: 180, lastVisit: rel(-159), phone: '', memo: 'SUV 디젤, 엔진오일' },
+      { name: '한소연', industry: 'hair', cycleDays: 56, lastVisit: rel(-30), phone: '', memo: '염색만, 뿌리염색' },
       { name: '오세훈', industry: 'etc', cycleDays: 21, lastVisit: rel(-5), phone: '', memo: '정기 구매 · 월 2회' }
     ].map(function (c) {
       c.id = uid(); c.createdAt = t; return c;
