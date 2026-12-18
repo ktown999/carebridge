@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>케어브릿지 CareBridge — 고객 재방문·만기·정기케어 리텐션 관리</title>
-<meta name="description" content="예약·POS 연동 없이, 가입과 서버 전송 0으로 고객 만기·재방문 타이밍만 가볍게 챙기는 1인샵 전용 도구. 미용실 펌·염색 42일, 펫샵 35일, 필라테스 수강권 만기를 D-7·D-Day 보드와 업종별 안내 멘트 원클릭 복사로 지켜주는 케어브릿지. 15명까지 무료.">
-<meta name="keywords" content="재방문 관리, 고객 관리, 리텐션, 단골 관리, D-Day 알림, 미용실 고객관리, 필라테스 수강권 만기, 약정 만기 관리, 안내 문자, 카톡 멘트, 케어브릿지, 코어브릿지">
+<meta name="description" content="예약·POS 연동 없이, 가입과 서버 전송 0으로 고객 만기·재방문 타이밍만 가볍게 챙기는 1인샵 전용 도구. 미용실 42일, 네일샵 21일, 피부관리 28일, 헬스장 회원권 만기까지 10개 업종의 기본 주기와 안내 멘트를 D-7·D-Day 보드와 원클릭 복사로 지켜주는 케어브릿지. 15명까지 무료.">
+<meta name="keywords" content="재방문 관리, 고객 관리, 리텐션, 단골 관리, D-Day 알림, 미용실 고객관리, 네일샵 고객관리, 피부관리 재방문, 필라테스 수강권 만기, 헬스장 회원권 만기, 펫샵 정기 미용, 치과·한의원 정기검진, 안경점 시력검사, 약정 만기 관리, 안내 문자, 카톡 멘트, 케어브릿지, 코어브릿지">
 <meta name="author" content="COREBRIDGE">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://ktown999.github.io/carebridge/">
@@ -14,14 +14,14 @@
 <meta property="og:site_name" content="COREBRIDGE 케어브릿지">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="케어브릿지 CareBridge — 놓친 재방문이 매출입니다">
-<meta property="og:description" content="예약·POS 연동 없이 고객 만기·재방문 타이밍만 가볍게 챙기는 1인샵 전용 도구. D-7 보드와 업종별 안내 멘트 원클릭 복사. 설치 없이 브라우저에서, 15명까지 무료.">
+<meta property="og:description" content="예약·POS 연동 없이 고객 만기·재방문 타이밍만 가볍게 챙기는 1인샵 전용 도구. 10개 업종 기본 주기와 D-7 보드, 안내 멘트 원클릭 복사. 설치 없이 브라우저에서, 15명까지 무료.">
 <meta property="og:url" content="https://ktown999.github.io/carebridge/">
 <meta property="og:image" content="https://ktown999.github.io/carebridge/assets/corebridge_card.png">
 <meta property="og:image:width" content="1080">
 <meta property="og:image:height" content="510">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="케어브릿지 CareBridge — 고객 재방문·만기·정기케어 리텐션 관리">
-<meta name="twitter:description" content="예약·POS 연동 없이 만기·재방문 타이밍만. D-7·D-Day 도래 보드 + 업종별 안내 멘트 원클릭 복사 + CSV/JSON 백업. 15명까지 무료.">
+<meta name="twitter:description" content="예약·POS 연동 없이 만기·재방문 타이밍만. 10개 업종 D-7·D-Day 도래 보드 + 업종별 안내 멘트 원클릭 복사 + CSV/JSON 백업. 15명까지 무료.">
 <meta name="twitter:image" content="https://ktown999.github.io/carebridge/assets/corebridge_card.png">
 <link rel="icon" type="image/png" href="assets/corebridge_logo.png">
 <link rel="apple-touch-icon" href="assets/corebridge_logo.png">
@@ -33,7 +33,7 @@
   "applicationCategory": "BusinessApplication",
   "operatingSystem": "Web",
   "url": "https://ktown999.github.io/carebridge/",
-  "description": "소상공인·1인 매장·프리랜서를 위한 고객 재방문·만기·정기케어 리텐션 관리 및 안내 멘트 허브",
+  "description": "소상공인·1인 매장·프리랜서를 위한 고객 재방문·만기·정기케어 리텐션 관리 및 안내 멘트 허브. 미용실·네일샵·피부관리·필라테스·헬스장·펫샵·정비소·치과·한의원·안경·렌즈샵·휴대폰·렌탈 10개 업종 기본 주기 지원.",
   "publisher": { "@type": "Organization", "name": "코어브릿지 COREBRIDGE", "email": "bridgeco31@gmail.com" },
   "offers": [
     { "@type": "Offer", "name": "Starter", "price": "0", "priceCurrency": "KRW" },
@@ -233,6 +233,20 @@
     background:#e7eee8 url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M4 8.4l2.6 2.4L12 5.6' stroke='%233f7a5c' stroke-width='1.9' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>") center/13px no-repeat}
   .plan .btn{margin-top:auto}
 
+  /* ---------- industries & linked services ---------- */
+  .ind-wrap{display:flex; flex-wrap:wrap; gap:8px; margin-top:22px; align-items:center}
+  .ind-wrap .lbl{font-size:12.5px; font-weight:700; letter-spacing:.04em; color:var(--sage-deep); margin-right:4px}
+  .ind-chip{font-size:12.5px; font-weight:600; color:#3d5348; background:#fff; border:1px solid var(--line); border-radius:999px; padding:6px 12px}
+  .svc-kicker{display:inline-block; font-size:12px; font-weight:700; letter-spacing:.08em; color:var(--sage-deep); background:#eef3ee; border:1px solid #dde6de; border-radius:999px; padding:5px 11px; margin-bottom:12px}
+  .svc-grid{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; margin-top:8px}
+  @media (max-width:820px){ .svc-grid{grid-template-columns:1fr} }
+  .svc-card{display:flex; flex-direction:column; align-items:flex-start; gap:10px; background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:24px; box-shadow:var(--shadow)}
+  .svc-card .tag{font-size:11.5px; font-weight:700; color:#4b6357; background:#eef3ee; border-radius:6px; padding:3px 8px}
+  .svc-card h3{font-size:18px; letter-spacing:-.02em}
+  .svc-card p{color:var(--muted); font-size:14.5px; flex:1 1 auto}
+  .svc-note{margin-top:16px; font-size:12.5px; color:var(--muted); line-height:1.65}
+  .svc-note a{text-decoration:underline; text-underline-offset:2px}
+
   /* ---------- faq ---------- */
   .faq{display:flex; flex-direction:column; gap:10px; max-width:860px}
   details{background:#fff; border:1px solid var(--line); border-radius:13px; padding:0 18px}
@@ -314,9 +328,9 @@
   <section class="hero">
     <div class="wrap hero-in">
       <div>
-        <span class="eyebrow">1인 미용·펫·필라테스 샵 전용 · 예약·POS 연동 없음</span>
+        <span class="eyebrow">1인 미용·피부·헬스·펫샵 전용 · 예약·POS 연동 없음</span>
         <h1>놓친 재방문이<br><em>그 달 매출</em>입니다.</h1>
-        <p class="lead">펌·염색 42일, 정기 미용 35일, 수강권 만기. 1인 매장이 엑셀과 수첩에서 놓쳐 잃는 단골 매출을 D-7·D-Day 보드로 먼저 알려드립니다. 예약은 지금 쓰시는 네이버나 기존 시스템 그대로 두시면 됩니다.</p>
+        <p class="lead">미용실 42일, 네일샵 21일, 피부관리 28일, 헬스장 회원권 만기. 미용·피부·헬스·펫샵·정비소·치과·안경점까지 10개 업종 1인 매장이 엑셀과 수첩에서 놓쳐 잃는 단골 매출을 D-7·D-Day 보드로 먼저 알려드립니다. 예약은 지금 쓰시는 네이버나 기존 시스템 그대로 두시면 됩니다.</p>
         <div class="hero-cta">
           <a class="btn btn-primary" href="#app" style="padding:13px 24px">무료로 시작하기</a>
           <button class="btn btn-ghost" id="heroSample" type="button" style="padding:13px 22px">샘플 데이터로 30초 체험</button>
@@ -326,7 +340,7 @@
         <div class="hero-stats">
           <div><b>15명</b>무료 관리 인원</div>
           <div><b>D-7</b>도래 사전 알림</div>
-          <div><b>6개 업종</b>맞춤 안내 멘트</div>
+          <div><b>10개 업종</b>맞춤 안내 멘트</div>
           <div><b>CSV·JSON</b>백업·복원</div>
         </div>
       </div>
@@ -337,6 +351,8 @@
         <div class="prow"><div class="who">이하늘 <small>휴대폰 · 약정 점검</small></div><span class="pill d7">D-6</span></div>
         <div class="prow"><div class="who">최민아 <small>펫샵 · 정기 미용</small></div><span class="pill late">D+2</span></div>
         <div class="prow"><div class="who">정우성 <small>정비소 · 정기점검</small></div><span class="pill far">D-21</span></div>
+        <div class="prow"><div class="who">윤서아 <small>네일샵 · 리필·손질</small></div><span class="pill d7">D-2</span></div>
+        <div class="prow"><div class="who">강도현 <small>헬스장 · 회원권 만기</small></div><span class="pill far">D-14</span></div>
       </div>
     </div>
   </section>
@@ -357,7 +373,7 @@
         <div class="card">
           <div class="ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6h16M4 11h10M4 16h7"/><path d="M17.5 14.5l2.5 2.5 3-3.5"/></svg></div>
           <h3>업종별 안내 멘트 원클릭</h3>
-          <p>미용실·필라테스·휴대폰·펫샵·정비소마다 말투가 다릅니다. 상황(D-7·D-Day·지남)에 맞춘 문자·카톡 문장을 골라 복사만 하면 됩니다.</p>
+          <p>미용실·네일샵·피부관리·필라테스·헬스장·펫샵·정비소·치과·한의원·안경점·휴대폰 매장까지, 업종마다 말투와 주기가 다릅니다. 상황(D-7·D-Day·지남)에 맞춘 문자·카톡 문장을 골라 복사만 하면 됩니다.</p>
         </div>
         <div class="card">
           <div class="ico"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 4v10m0 0l4-4m-4 4l-4-4"/><path d="M5 18h14"/></svg></div>
@@ -379,6 +395,19 @@
           <h3>Pro·팀 플랜으로 확장</h3>
           <p>손님이 15명을 넘으면 Pro 월 14,900원, 직원과 나눠 맡으면 팀 월 29,000원입니다. 지금은 도입 문의 한 통이면 세팅을 함께 잡아드립니다.</p>
         </div>
+      </div>
+      <div class="ind-wrap" aria-label="지원 업종 10종">
+        <span class="lbl">지원 업종 10종</span>
+        <span class="ind-chip">미용실</span>
+        <span class="ind-chip">네일샵</span>
+        <span class="ind-chip">피부관리·에스테틱</span>
+        <span class="ind-chip">필라테스·PT</span>
+        <span class="ind-chip">헬스장</span>
+        <span class="ind-chip">펫샵</span>
+        <span class="ind-chip">정비소</span>
+        <span class="ind-chip">치과·한의원</span>
+        <span class="ind-chip">안경·렌즈샵</span>
+        <span class="ind-chip">휴대폰·렌탈</span>
       </div>
     </div>
   </section>
@@ -414,10 +443,15 @@
                   <label for="fIndustry">업종</label>
                   <select id="fIndustry">
                     <option value="hair">미용실 (펌·염색)</option>
+                    <option value="nail">네일샵 (리필·손질)</option>
+                    <option value="skin">피부관리·에스테틱 (정기 관리)</option>
                     <option value="pilates">필라테스·PT (수강권)</option>
-                    <option value="mobile">휴대폰·렌탈 (약정)</option>
+                    <option value="gym">헬스장 (회원권·PT 만기)</option>
                     <option value="pet">펫샵 (정기케어)</option>
                     <option value="auto">정비소 (정기점검)</option>
+                    <option value="clinic">치과·한의원 (정기검진)</option>
+                    <option value="optical">안경·렌즈샵 (시력검사)</option>
+                    <option value="mobile">휴대폰·렌탈 (약정)</option>
                     <option value="etc">기타 업종</option>
                   </select>
                 </div>
@@ -539,6 +573,31 @@
     </div>
   </section>
 
+  <section class="block" id="linked-services" aria-labelledby="svcTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="svc-kicker">코어브릿지 · 연계 서비스</span>
+        <h2 id="svcTitle">고객 관리에 더해, 매장 장부와 홍보도 챙겨 보세요</h2>
+        <p>매출과 지출을 정리할 장부나 매장을 소개할 짧은 영상이 필요하신가요? 케어브릿지를 만든 코어브릿지의 연계 서비스를 소개합니다.</p>
+      </div>
+      <div class="svc-grid">
+        <article class="svc-card">
+          <span class="tag">크몽 전문가 서비스</span>
+          <h3>1인 사업자 장부·세금·인보이스 엑셀</h3>
+          <p>매출과 지출, 세금·인보이스를 정리하는 엑셀과 HTML 앱입니다. 구성과 가격은 크몽 전문가 페이지에서 확인해 보세요.</p>
+          <a class="btn btn-dark" href="https://kmong.com/@%EC%BD%94%EC%96%B4%EB%B8%8C%EB%A6%BF%EC%A7%80" target="_blank" rel="noopener">크몽에서 장부 서비스 보기</a>
+        </article>
+        <article class="svc-card">
+          <span class="tag">매장 홍보 · 맞춤 제작</span>
+          <h3>매장 소개 숏폼과 맞춤 업무 도구</h3>
+          <p>매장 분위기와 주요 서비스를 짧은 세로 영상으로 담아 드립니다. 엑셀·HTML 도구 제작이나 단가표 정리도 메일로 편하게 문의해 주세요.</p>
+          <a class="btn btn-dark" href="mailto:bridgeco31@gmail.com?subject=%5B%EC%BC%80%EC%96%B4%EB%B8%8C%EB%A6%BF%EC%A7%80%5D%20%EC%88%8F%ED%8F%BC%20%EB%B0%8F%20%EB%A7%9E%EC%B6%A4%20%EC%9E%91%EC%97%85%20%EB%AC%B8%EC%9D%98">메일로 맞춤 작업 문의</a>
+        </article>
+      </div>
+      <p class="svc-note">케어브릿지 무료 기능은 계속 무료입니다. 연계 서비스는 Pro 요금제와 별개이며, 크몽 결제·환불은 크몽 플랫폼 기준을 따릅니다. · 문의 <a href="mailto:bridgeco31@gmail.com">bridgeco31@gmail.com</a></p>
+    </div>
+  </section>
+
   <section class="block" id="faq">
     <div class="wrap">
       <div class="sec-head">
@@ -552,7 +611,7 @@
         </details>
         <details>
           <summary>주기는 어떻게 정하나요?</summary>
-          <p>업종을 고르면 기본 주기가 들어갑니다. 미용실 42일, 필라테스·PT 30일, 휴대폰·렌탈 365일, 펫샵 35일, 정비소 180일입니다. 고객마다 다르면 주기 칸을 직접 고쳐 주세요.</p>
+          <p>업종을 고르면 기본 주기가 들어갑니다. 미용실 42일, 네일샵 21일, 피부관리·에스테틱 28일, 필라테스·PT 30일, 헬스장 90일, 펫샵 35일, 정비소 180일, 치과·한의원 180일, 안경·렌즈샵 365일, 휴대폰·렌탈 365일입니다. 고객마다 다르면 주기 칸을 직접 고쳐 주세요.</p>
         </details>
         <details>
           <summary>안내 멘트는 그대로 보내도 되나요?</summary>
@@ -688,20 +747,30 @@
   };
 
   var INDUSTRY = {
-    hair:    { label: '미용실',            short: '미용실 · 펌·염색',  cycle: 42,  term: '시술' },
-    pilates: { label: '필라테스·PT',       short: '필라테스 · 수강권', cycle: 30,  term: '수강권 만기' },
-    mobile:  { label: '휴대폰·렌탈',       short: '휴대폰 · 약정 점검', cycle: 365, term: '약정·요금제 점검' },
-    pet:     { label: '펫샵',              short: '펫샵 · 정기 미용',  cycle: 35,  term: '정기 미용' },
-    auto:    { label: '정비소',            short: '정비소 · 정기점검', cycle: 180, term: '정기점검' },
-    etc:     { label: '기타 업종',          short: '기타 · 정기 케어',  cycle: 30,  term: '케어' }
+    hair:    { label: '미용실',            short: '미용실 · 펌·염색',       cycle: 42,  term: '시술' },
+    nail:    { label: '네일샵',            short: '네일샵 · 리필·손질',     cycle: 21,  term: '네일 리필' },
+    skin:    { label: '피부관리·에스테틱', short: '피부관리 · 정기 관리',   cycle: 28,  term: '피부 관리' },
+    pilates: { label: '필라테스·PT',       short: '필라테스 · 수강권',      cycle: 30,  term: '수강권 만기' },
+    gym:     { label: '헬스장',            short: '헬스장 · 회원권 만기',   cycle: 90,  term: '회원권 만기' },
+    pet:     { label: '펫샵',              short: '펫샵 · 정기 미용',       cycle: 35,  term: '정기 미용' },
+    auto:    { label: '정비소',            short: '정비소 · 정기점검',      cycle: 180, term: '정기점검' },
+    clinic:  { label: '치과·한의원',        short: '치과·한의원 · 정기검진', cycle: 180, term: '정기검진' },
+    optical: { label: '안경·렌즈샵',        short: '안경·렌즈 · 시력검사',   cycle: 365, term: '시력검사·렌즈 점검' },
+    mobile:  { label: '휴대폰·렌탈',       short: '휴대폰 · 약정 점검',     cycle: 365, term: '약정·요금제 점검' },
+    etc:     { label: '기타 업종',          short: '기타 · 정기 케어',       cycle: 30,  term: '케어' }
   };
 
   var BODY = {
     hair: '지난번 다녀가신 뒤 {weeks}주가 지났습니다. 지금쯤 모양이 풀리기 시작할 시기라 미리 자리를 잡아두시면 좋습니다. 이번 주는 평일 저녁과 주말 오전이 조금 비어 있어요.',
+    nail: '지난번 다녀가신 뒤 {weeks}주가 지났습니다. 지금쯤 리필·손질 시기라 미리 자리를 잡아두시면 좋습니다. 이번 주 가능한 시간대를 알려주세요.',
+    skin: '지난번 관리를 받으신 뒤 {weeks}주가 지났습니다. 피부 주기가 돌아오는 시기라 미리 예약해 두시면 원하는 시간대를 고르기 좋습니다. 이번 주 편하신 시간을 알려주세요.',
     pilates: '수강권이 끊기면 다시 몸 만드는데 시간이 더 걸립니다. 만기 전에 이어서 등록하실 수 있게 자리를 미리 잡아두겠습니다. 이번 주에 가능한 시간대를 알려주세요.',
+    gym: '회원권 만기 전에 연장하시면 이용하시던 루틴이 끊기지 않습니다. 이번 주 상담 가능한 시간대를 알려주시면 미리 잡아두겠습니다.',
     mobile: '지금 쓰시는 요금제와 약정 조건을 그대로 두면 손해 보는 구간이 있는지 한 번 봐드리려고 연락드렸습니다. 5분이면 확인됩니다.',
     pet: '아이 미용 주기가 돌아왔습니다. 예약이 몰리는 시간대는 마감이 빨라서 미리 잡아두시는 편이 좋습니다.',
     auto: '이번 시기에 점검이 필요한 구간입니다. 엔진오일과 타이어 상태까지 같이 봐드리고, 대기 없이 입고되도록 시간을 잡아두겠습니다.',
+    clinic: '정기검진은 미리 예약해 두시면 대기 없이 받으실 수 있습니다. 이번 주 예약 가능한 시간을 알려주세요.',
+    optical: '시력검사와 착용 중인 렌즈 상태를 함께 점검해 드릴 수 있도록, 이번 주 편하신 시간을 알려주세요.',
     etc: '다음 케어 시기가 돌아왔습니다. 미리 예약해 두시면 대기 없이 진행됩니다.'
   };
 
@@ -1125,6 +1194,9 @@
       { name: '이하늘', industry: 'mobile', cycleDays: 365, lastVisit: rel(-359), phone: '', memo: '약정 2년차, 기기변경 문의' },
       { name: '최민아', industry: 'pet', cycleDays: 35, lastVisit: rel(-37), phone: '', memo: '말티즈 · 미용 예민함' },
       { name: '정우성', industry: 'auto', cycleDays: 180, lastVisit: rel(-159), phone: '', memo: 'SUV 디젤, 엔진오일' },
+      { name: '윤서아', industry: 'nail', cycleDays: 21, lastVisit: rel(-19), phone: '', memo: '젤 네일, 저녁 예약 선호' },
+      { name: '강도현', industry: 'gym', cycleDays: 90, lastVisit: rel(-86), phone: '', memo: '3개월 회원권, 평일 저녁 PT' },
+      { name: '서지안', industry: 'skin', cycleDays: 28, lastVisit: rel(-26), phone: '', memo: '수분 관리, 예민한 피부' },
       { name: '한소연', industry: 'hair', cycleDays: 56, lastVisit: rel(-30), phone: '', memo: '염색만, 뿌리염색' },
       { name: '오세훈', industry: 'etc', cycleDays: 21, lastVisit: rel(-5), phone: '', memo: '정기 구매 · 월 2회' }
     ].map(function (c) {
